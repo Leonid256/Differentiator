@@ -27,13 +27,13 @@ void tex_dump_end(FILE* file)
 
     fprintf(file, "\\end{document}\n");
     fclose(file);
+
+    printf(MY_GRN "Tex dump success\n" CRESET);
 }
 
 //----------------------------------------------------------------------------
 void dump_tex(const node_t* node, FILE* file, int line)
 {
-    assert(node);
-
     if (!file) return;
 
     fprintf(file, "\\subsection{Differentiator, dump in %d line}\n", line);

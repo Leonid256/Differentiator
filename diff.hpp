@@ -16,6 +16,7 @@ typedef double tree_elem_t;
 
 //____________________________________________________________________________
 const size_t BUFFER_SIZE = 256;
+const size_t BUF_OP_SIZE = 10;
 const double EPS = 0.0001;
 
 const char* const DATA_FILE  = "data.txt";
@@ -23,7 +24,7 @@ const char* const GRAPH_FILE = "dump/tree.dot";
 const char* const TEX_FILE   = "dump/tex.tex";
 
 const char* const OPERATIONS[] = {"+", "-", "*", "/", "^", "ln", "sin", "cos", "tg", "ctg"};
-const int len_operations_arr = sizeof(OPERATIONS) / sizeof(OPERATIONS[0]);
+const int LEN_OPERATIONS_ARR = sizeof(OPERATIONS) / sizeof(OPERATIONS[0]);
 
 const int VAR_CAPACITY = 3;
 const char* const VARIABLES[VAR_CAPACITY] = {"x", "y", "z"};
@@ -120,6 +121,19 @@ bool is_val(node_t* node, tree_elem_t value);
 void conv_tree(tree_t* tree);
 bool count_func(node_t* node, bool* changed);
 bool count_op(node_t* node, bool* changed);
+
+void parcer(tree_t* tree);
+operations choose_op(char* str);
+int choose_var(char* str);
+void read_word(char* buf, size_t buf_size);
+void syntax_error();
+node_t* get_g(char* str);
+node_t* get_e();
+node_t* get_t();
+node_t* get_pow();
+node_t* get_ln();
+node_t* get_p();
+node_t* get_n();
 
 //____________________________________________________________________________
 #define DUMP_TEX(node, tex_file) dump_tex(node, tex_file, __LINE__)

@@ -9,7 +9,8 @@ int main()
     FILE* tex_file = tex_dump_begin(TEX_FILE);
     if (!tex_file) printf(MY_RED "Error in TEX-file open\n" CRESET);
 
-    preorder_read(DATA_FILE, &tree);
+    // preorder_read(DATA_FILE, &tree);
+    parcer(&tree);
 
     DUMP_TEX(tree.root, tex_file);
 

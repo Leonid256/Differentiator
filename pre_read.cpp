@@ -91,9 +91,9 @@ node_t* pre_new_node(char* buffer_file, node_t* parent, size_t* size, int* ind)
     //проверка типа узла
     bool op  = false;
     bool var = false;
-    for (int i = 0; i < len_operations_arr || i < VAR_CAPACITY; i++)
+    for (int i = 0; i < LEN_OPERATIONS_ARR || i < VAR_CAPACITY; i++)
     {
-        if (i < len_operations_arr && strcmp(buffer_data, OPERATIONS[i]) == 0)
+        if (i < LEN_OPERATIONS_ARR && strcmp(buffer_data, OPERATIONS[i]) == 0)
         {
             node -> type = OP;
             node -> op  = (operations)i;
