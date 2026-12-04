@@ -18,46 +18,6 @@ void parcer(tree_t* tree)
 }
 
 //____________________________________________________________________________
-operations choose_op(char* str)
-{
-    for (int i = 0; i < LEN_OPERATIONS_ARR; i++)
-    {
-        if (strcmp(str, OPERATIONS[i]) == 0)
-            return (operations)i;
-    }
-
-    return NOT_OP;
-}
-
-//____________________________________________________________________________
-int choose_var(char* str)
-{
-    for (int i = 0; i < VAR_CAPACITY; i++)
-    {
-        if (strcmp(str, VARIABLES[i]) == 0)
-            return i;
-    }
-
-    return NOT_OP;
-}
-
-//____________________________________________________________________________
-void read_word(char* buf, size_t buf_size)
-{
-    size_t len = 0;
-    while (isalpha((unsigned char)s[p]) && len + 1 < buf_size)
-        buf[len++] = s[p++];
-
-    buf[len] = '\0';
-}
-
-//____________________________________________________________________________
-void syntax_error()
-{
-    printf("You are fucking animal, error in code fuck your vrother\n");
-}
-
-//____________________________________________________________________________
 node_t* get_g(char* str)
 {
     s = str;
@@ -165,3 +125,42 @@ node_t* get_n()
 }
 
 //____________________________________________________________________________
+//____________________________________________________________________________
+operations choose_op(char* str)
+{
+    for (int i = 0; i < LEN_OPERATIONS_ARR; i++)
+    {
+        if (strcmp(str, OPERATIONS[i]) == 0)
+            return (operations)i;
+    }
+
+    return NOT_OP;
+}
+
+//____________________________________________________________________________
+int choose_var(char* str)
+{
+    for (int i = 0; i < VAR_CAPACITY; i++)
+    {
+        if (strcmp(str, VARIABLES[i]) == 0)
+            return i;
+    }
+
+    return NOT_OP;
+}
+
+//____________________________________________________________________________
+void read_word(char* buf, size_t buf_size)
+{
+    size_t len = 0;
+    while (isalpha((unsigned char)s[p]) && len + 1 < buf_size)
+        buf[len++] = s[p++];
+
+    buf[len] = '\0';
+}
+
+//____________________________________________________________________________
+void syntax_error()
+{
+    printf("You are fucking animal, error in code fuck your vrother\n");
+}

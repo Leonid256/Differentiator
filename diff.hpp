@@ -123,10 +123,6 @@ bool count_func(node_t* node, bool* changed);
 bool count_op(node_t* node, bool* changed);
 
 void parcer(tree_t* tree);
-operations choose_op(char* str);
-int choose_var(char* str);
-void read_word(char* buf, size_t buf_size);
-void syntax_error();
 node_t* get_g(char* str);
 node_t* get_e();
 node_t* get_t();
@@ -134,6 +130,10 @@ node_t* get_pow();
 node_t* get_ln();
 node_t* get_p();
 node_t* get_n();
+operations choose_op(char* str);
+int choose_var(char* str);
+void read_word(char* buf, size_t buf_size);
+void syntax_error();
 
 //____________________________________________________________________________
 #define DUMP_TEX(node, tex_file) dump_tex(node, tex_file, __LINE__)
