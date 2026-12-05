@@ -24,7 +24,7 @@ node_t* get_g(char* str)
     p = 0;
     node_t* root = get_e();
     if (s[p] != '$')
-        syntax_error();
+        syntax_error(__LINE__);
     p++;
 
     return root;
@@ -160,7 +160,8 @@ void read_word(char* buf, size_t buf_size)
 }
 
 //____________________________________________________________________________
-void syntax_error()
+void syntax_error(int line)
 {
-    printf("You are fucking animal, error in code fuck your vrother\n");
+    printf(MY_RED "You are fucking animal,\n"
+        "error in code fuck your vrother in %s, line %d\n" CRESET, __FILE__, line);
 }

@@ -10,7 +10,7 @@ node_t* node_diff(const node_t* node)
         case NUM:
             return _NUM(0);
         case VAR:
-            return _NUM(1);
+            return _NUM(node -> var == 0 ? 1 : 0);
         case OP:
             switch(node -> op)
             {
@@ -25,25 +25,17 @@ node_t* node_diff(const node_t* node)
                     return _DIV(_SUB(_MUL(_DL, _CR), _MUL(_CL, _DR)),
                                 _POW(_CR, _NUM(2)));
                 case POW:
-                    if (node -> left -> type == VAR && node -> left -> var == 0)
-                    {
-                        if (node -> right -> type == NUM)
-                        {
-                            return _MUL(_MUL(_NUM(node -> right -> num),
-                                        _POW(_CL, _NUM(node -> right -> num - 1))),
-                                        _DL);
-                        }
-                    }
-                    else if (node -> left -> type == NUM)
-                    {
-                        if (node -> right -> type == VAR && node -> right -> var == 0)
-                            return _MUL(_MUL(_CN, _LN(_CL)), _DR);
-                        else
-                            return _NUM(0);
-                    }
-                    break;
+                    if (node -> right -> type == NUM)
+                        return _MUL(_MUL(_NUM(node -> right -> num),
+                                    _POW(_CL, _NUM(node -> right -> num - 1))), _DL);
+
+                    if (node -> left -> type == NUM)
+                        return _MUL(_MUL(_CN, _LN(_CL)), _DR);
+
+                    return _MUL(_CN, _ADD(_MUL(_DR, _LN(_CL)),
+                                    _DIV(_MUL(_CR, _DL), _CL)));
                 case LN:
-                    return _MUL(_DIV(_NUM(1), _CN), _DL);
+                    return _MUL(_DIV(_NUM(1), _CL), _DL);
                 case SIN:
                     return _MUL(_COS(_CL), _DL);
                 case COS:
@@ -63,6 +55,7 @@ node_t* node_diff(const node_t* node)
             break;
     }
 
+    assert(0);
     return NULL;
 }
 
@@ -252,18 +245,21 @@ bool conv_const(node_t* node)
                 make_num(node, 0);
                 return true;
             }
+            break;
         case COS:
             if (is_val(left, 0))
             {
                 make_num(node, 1);
                 return true;
             }
+            break;
         case TG:
             if (is_val(left, 0))
             {
                 make_num(node, 0);
                 return true;
             }
+            break;
         case CTG:
         case LN:
         case NOT_OP:
@@ -346,7 +342,7 @@ bool count_func(node_t* node, bool* changed)
     {
         if (left -> type == NUM)
         {
-            make_num(node, cos(left -> num) / sin(left -> num));
+            make_num(node, 1.0 / tan(left -> num));
             *changed = true;
             return true;
         }

@@ -133,7 +133,7 @@ node_t* get_n();
 operations choose_op(char* str);
 int choose_var(char* str);
 void read_word(char* buf, size_t buf_size);
-void syntax_error();
+void syntax_error(int line);
 
 //____________________________________________________________________________
 #define DUMP_TEX(node, tex_file) dump_tex(node, tex_file, __LINE__)
